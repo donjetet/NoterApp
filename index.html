@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoterApp</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span class="app-title">NoterApp</span>
+        <button class="btn-new" id="btnNew" title="New Note (Ctrl+N)">+ New</button>
+      </div>
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 20 20" fill="none">
+          <circle cx="8.5" cy="8.5" r="5.5" stroke="#999" stroke-width="1.6"/>
+          <path d="M13 13l3.5 3.5" stroke="#999" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search notes…" class="search-input" autocomplete="off" />
+        <button class="search-clear" id="searchClear" title="Clear">&#x2715;</button>
+      </div>
+      <div class="notes-list" id="notesList"></div>
+      <div class="sidebar-footer" id="noteCount">0 notes</div>
+    </aside>
+
+    <!-- Editor panel -->
+    <main class="editor" id="editorPanel">
+
+      <!-- Empty state -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">
+          <svg viewBox="0 0 64 64" fill="none">
+            <rect x="10" y="8" width="44" height="50" rx="5" fill="#e8f3fc" stroke="#0078d4" stroke-width="2"/>
+            <line x1="20" y1="24" x2="44" y2="24" stroke="#0078d4" stroke-width="2" stroke-linecap="round"/>
+            <line x1="20" y1="32" x2="44" y2="32" stroke="#0078d4" stroke-width="2" stroke-linecap="round"/>
+            <line x1="20" y1="40" x2="36" y2="40" stroke="#0078d4" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2>No note selected</h2>
+        <p>Pick a note from the list or create a new one.</p>
+        <button class="btn-primary" id="btnNewEmpty">Create your first note</button>
+      </div>
+
+      <!-- Note editor -->
+      <div class="note-editor hidden" id="noteEditor">
+        <div class="editor-top">
+          <button class="btn-back" id="btnBack" title="Back to list">&#8592;</button>
+          <input type="text" id="noteTitle" class="title-input" placeholder="Note title" maxlength="120" />
+        </div>
+        <div class="editor-meta">
+          <span id="noteMeta"></span>
+          <span class="save-status" id="saveStatus"></span>
+        </div>
+        <textarea id="noteContent" class="content-input" placeholder="Start writing your note…"></textarea>
+        <div class="editor-footer">
+          <button class="btn-danger" id="btnDelete">Delete note</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Delete confirm modal -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal">
+      <h3>Delete note?</h3>
+      <p id="modalMsg"></p>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="modalCancel">Cancel</button>
+        <button class="btn-danger" id="modalConfirm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
